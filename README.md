@@ -53,6 +53,27 @@ The demo follows a person, but motion, depth, sonar and track association are th
 
 ## 3. Recompute a capture on Windows
 
+### One-command Windows demo
+
+1. [Download the Windows x64 replay kit][replay-kit] and extract the entire ZIP to a writable folder. Open PowerShell in the extracted `FusionZone-Replay-380110d` folder.
+2. Run:
+
+   ```powershell
+   py -3 .\run_demo.py
+   ```
+
+Use `python .\run_demo.py` if your installation does not have the `py` launcher. This needs 64-bit Python 3.12 or newer (3.12–3.14 recommended) and internet access the first time to install pinned dependencies in a local environment. No compiler, Android phone, or separate FFmpeg installation is needed. After the dependencies are installed, you can run offline.
+
+The kit includes [`simulate.py`](https://github.com/b43120000/fusionzone/blob/main/tools/simulate.py), the ready-to-run `380110d` C++ core, and six seconds of **synthetic dual-camera YUV and sonar PCM** with synchronized events. The command prints where to find `replay.mp4`, `summary.csv`, `replay.jsonl`, and `run.json`. The bundled EXE processed **144 fusion events and 71 PCM blocks** with **80 SAFE, 18 DANGER and 46 SHUTDOWN** outputs. These are reference outputs for this synthetic fixture, not physical accuracy or safety metrics. The fixture is not the outdoor clip shown above and contains no real camera footage or microphone recordings.
+
+Already have `simulate.py`, Python dependencies and FFmpeg? [Download the Windows x64 replay EXE][replay-exe] or reuse the EXE from the ZIP. For best provenance keep `bin/artifact.json` next to it; the kit also records hashes for its contents. To use your own complete capture with the EXE from the kit:
+
+```powershell
+python .\tools\simulate.py --data "C:\path\to\capture" --replay-exe .\bin\fusioncore_full_replay.exe
+```
+
+### Recompute a phone capture from source
+
 1. On the phone, choose **More → Full Replay: MP4 + Log + Raw**. Leave at least **1.4 GB** free and wait for **Full Replay complete** after recording. Copy the entire `Download/FusionZone/FusionZone_Replay_<timestamp>/` folder to Windows.
 2. Check for `manifest.json`, `events.tsv`, `wide.yuv`, `main.yuv`, `sonar_rx.pcm`, `sonar_tx.pcm` and `preview.mp4`. Keep `fusion.jsonl` for comparison against Android. Set `--data` to the capture folder itself, not its parent or the `result` directory.
 3. Run the following from a **FusionZone source checkout**. The two downloadable MP4s are viewing examples; they cannot substitute for the Full Replay package. Original demo RAW and logs are not distributed with this release.
@@ -80,7 +101,7 @@ For a reproducibility check, replay the **same capture with the capture-time alg
 - **APK only:** arm64 Android, minimum API 29 per the manifest. For USB installation with Android Platform Tools, authorize the device and run `adb install -r .\FusionZone-0.4.2-arm64-debug.apk`. The tested device is the Pixel 10 Pro Fold.
 - **Build Android from source:** obtain a FusionZone checkout, open it in Android Studio or configure Android SDK discovery locally. The tested configuration uses JDK 17 or a compatible newer Gradle JDK, Gradle wrapper 9.1.0, Android Gradle Plugin 9.0.1, SDK Platform 36 (target 35), NDK 28.2.13676358 and Android CMake 3.22.1. From the project root run `.\gradlew.bat :app:assembleDebug`; the output is `app/build/outputs/apk/debug/app-debug.apk`. A first build may need network access to fetch dependencies. Do not share machine-specific SDK paths or signing keys.
 - **Windows replay:** use Python 3.12+, NumPy, OpenCV and FFmpeg with the `libx264` encoder. To build the native replay EXE from a Git ref or local code, also install Git, CMake and a C++17 compiler (for example, the MSVC toolchain with a Windows SDK); launch PowerShell with the compiler available. For Python dependencies run `python -m pip install numpy opencv-python`; verify FFmpeg with `ffmpeg -hide_banner -encoders | Select-String libx264`. The APK and the Windows replay EXE are different artifacts.
-- **Source and data access:** this release supplies the APK, two videos, and documentation. The source checkout, any existing replay executables, and Full Replay data must be obtained separately. Do not infer the capture-time algorithm from the APK version name alone; use the binary identity or recorded provenance.
+- **Source and data access:** this release supplies the APK, two videos, a runnable Windows replay kit with synthetic data, and documentation. Obtain the full Android or C++ source checkout and any real Full Replay captures separately. Do not infer the capture-time algorithm from the APK version name alone; use the binary identity or recorded provenance.
 
 ## 5. Agent-led walkthrough
 
@@ -94,3 +115,5 @@ Useful follow-up questions: **What contributes to range: stereo or sonar?** **Wh
 [replay]: https://github.com/b43120000/fusionzone/releases/download/demo-0.4.2-380110d/acrossnear2far-windows-replay-380110d.mp4
 [apk]: https://github.com/b43120000/fusionzone/releases/download/demo-0.4.2-380110d/FusionZone-0.4.2-arm64-debug.apk
 [release]: https://github.com/b43120000/fusionzone/releases/tag/demo-0.4.2-380110d
+[replay-kit]: https://github.com/b43120000/fusionzone/releases/download/demo-0.4.2-380110d/FusionZone-Replay-380110d-Windows-x64.zip
+[replay-exe]: https://github.com/b43120000/fusionzone/releases/download/demo-0.4.2-380110d/fusioncore_full_replay.exe

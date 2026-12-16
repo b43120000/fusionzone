@@ -1,0 +1,16 @@
+{
+  "baseline": "checkpoint",
+  "report_dir": "../build/replay-batches",
+  "algorithms": {
+    "checkpoint": {
+      "replay_exe": "../build/replay-571720d/fusioncore_full_replay.exe"
+    },
+    "candidate": {
+      "algo": "working-tree"
+    }
+  },
+  "datasets": {
+    "acrossNear": "C:/path/to/acrossNear",
+    "retreat": "C:/path/to/retreat"
+  }
+}
