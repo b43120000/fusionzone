@@ -1,18 +1,18 @@
-
-
-https://github.com/user-attachments/assets/5c369925-10e9-4fc0-a86d-8180464ffd87
-
-
-
-https://github.com/user-attachments/assets/378f56c7-1c80-403d-affe-eee292a2fd20
-
 # FusionZone: Real-Time Multi-Sensor Fusion for Motion Detection and Tracking
 
 *Dual RGB Cameras + Acoustic Sonar on Android*
 
 ## 1. Demo: crossing the near field and walking away
 
-**Watch:** [Android live recording][live] · [Windows offline replay][replay] · [Agent-led walkthrough](#5-agent-led-walkthrough)
+**Downloads:** [Android live recording][live] · [Windows offline replay][replay] · [Agent-led walkthrough](#5-agent-led-walkthrough)
+
+### Android: on-device recording
+
+https://github.com/user-attachments/assets/378f56c7-1c80-403d-affe-eee292a2fd20
+
+### Windows: offline replay of the same capture
+
+https://github.com/user-attachments/assets/5c369925-10e9-4fc0-a86d-8180464ffd87
 
 A person crosses in front of the phone, enters the proximity warning area, then walks away. The Android video shows the on-device tracking box and warning banner. The Windows video reprocesses the **same captured camera and sonar inputs** with checkpoint `380110d` and draws its own track and warning output.
 
@@ -113,7 +113,7 @@ For a reproducibility check, replay the **same capture with the capture-time alg
 
 ## 5. Agent-led walkthrough
 
-**You can ask an agent to review the demo and introduce it to you.** Give it this README and both videos if it cannot open the private release assets. Suggested prompt:
+**You can ask an agent to review the demo and introduce it to you.** Give it this README and both videos if it cannot open the release assets. Suggested prompt:
 
 > Walk me through FusionZone. Start with the Android clip at about 0:03, 0:09 and 0:17. What is the person doing, what does the warning show, and what can I actually conclude? Compare the Windows replay at the corresponding moments. Then ask whether I want to install the APK, capture my own data, or rerun an existing Full Replay package, and give me only the steps for that choice. If you cannot view either clip, say so and use the documented timeline rather than inventing observations.
 
